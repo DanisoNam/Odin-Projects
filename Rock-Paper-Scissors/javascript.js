@@ -1,3 +1,61 @@
+let humanScore = 0;
+let computerScore = 0;
+let clickCount = 0;
+
+
+
+
+function playGame(){
+    let buttons = document.querySelector("#playerSelection");
+    choice = "";
+    const round = document.querySelector("#round");
+    const roundResult = document.createElement("p");
+    round.innerHTML = "";
+
+    buttons.addEventListener('click', (event) => {
+        let target = event.target;
+        clickCount++;
+        switch(target.id){
+            case 'rock':
+                choice = "Rock";
+                break;
+            case 'paper':
+                choice = "Paper";
+                break;
+            case 'scissors':
+                choice = "Scissors";
+                break;
+        }
+        roundResult.textContent = playRound(choice, getComputerChoice());
+        round.appendChild(roundResult);
+
+        console.log(clickCount + " " + humanScore + " " + computerScore);
+
+        if(clickCount == 1){
+            results.innerHTML = "";
+        }
+        if(clickCount >= 5){
+            const results = document.querySelector("#results");
+            const playerWin = document.createElement("p");
+            const computerWin = document.createElement("p");
+            playerWin.textContent = `You won ${humanScore} times out of the 5 rounds.`;
+            computerWin.textContent = `You lost! The computer won ${computerScore} out of the 5 times.`
+
+
+            if(humanScore > computerScore){
+                results.appendChild(playerWin);
+            }
+            else {
+                results.appendChild(computerWin);
+            }
+
+            clickCount = 0;
+            humanScore = 0;
+            computerScore = 0;
+        }
+    });
+}
+
 function getComputerChoice(){
     let choice = Math.floor(Math.random() * (3) + 1);
 
@@ -11,11 +69,7 @@ function getComputerChoice(){
     }
 }
 
-function getHumanChoice(){
-    let choice = prompt("Choose \"Rock,\" \"Paper,\" \"or Scissors.\"");
-    choice = choice.charAt(0).toUpperCase() + choice.substring(1).toLowerCase();
-    return choice;
-}
+
 
 function playRound(humanChoice, computerChoice){
     if(humanChoice === computerChoice){
@@ -53,20 +107,5 @@ function playRound(humanChoice, computerChoice){
     }
 }
 
-let humanScore = 0;
-let computerScore = 0;
-function playGame(){
-    for(let i =  0; i < 5; i++){
-        let computerChoice = getComputerChoice();
-        let humanChoice = getHumanChoice();
-        console.log(playRound(humanChoice, computerChoice));
-    }
-    if(humanScore > computerScore){
-        return `You won! You won ${humanScore} times out of the 5 rounds.`;
-    }
-    else{
-        return `You lost! The computer won ${computerScore} out of the 5 times.`;
-    }
-}
+playGame();
 
-console.log(playGame());
